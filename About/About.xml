@@ -22,6 +22,8 @@
     <!-- <li>Mlie.CaptureThem</li> -->
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.0</modVersion>
+  <description>운반 작업의 오류 검사(Toils_Haul.ErrorCheckForCarry)에서 출력되는 Log.Error 메시지를 제거합니다.
+
+오류 자체를 고치는 모드가 아니라, 운반 시작 시 반복해서 찍히는 오류 로그만 찍히지 않게 하는 패치입니다.</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.8</modVersion>
 </ModMetaData>

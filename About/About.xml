@@ -3,27 +3,31 @@
   <name>Lilly TryStartCarry No Err</name>
   <packageId>Lilly.TryStartCarryNoErr</packageId>
   <author>Lilly</author>
-  <url>https://github.com/lilly1987</url>
-  <supportedVersions>
-    <li>1.6</li>
-  </supportedVersions>
+  <url>https://github.com/RimWorldLilly/TryStartCarryNoErr</url>
+  <supportedVersions><li>1.6</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>brrainz.harmony</packageId>
-      <displayName>Harmony</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
-    </li>
-    <!-- <li> -->
-      <!-- <packageId>Mlie.CaptureThem</packageId> -->
-    <!-- </li> -->
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
   </modDependencies>
-  <loadAfter>
-    <!-- <li>Mlie.CaptureThem</li> -->
-    <li>brrainz.harmony</li>
-  </loadAfter>
-  <description>운반 작업의 오류 검사(Toils_Haul.ErrorCheckForCarry)에서 출력되는 Log.Error 메시지를 제거합니다.
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>운반 작업 시작 과정에서 Toils_Haul.ErrorCheckForCarry가 출력하는 특정 Log.Error 메시지를 제거하는 Harmony 패치입니다. 운반 작업의 유효성 검사나 운반 실패 원인을 수정하는 모드는 아닙니다.
 
-오류 자체를 고치는 모드가 아니라, 운반 시작 시 반복해서 찍히는 오류 로그만 찍히지 않게 하는 패치입니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.8</modVersion>
+[주요 기능]
+• 대상 메서드: RimWorld의 Toils_Haul.ErrorCheckForCarry 메서드에 Transpiler를 적용합니다.
+• 로그 호출 제거: 해당 메서드의 Log.Error(string) 호출을 찾아 문자열을 스택에서 제거하는 명령으로 교체합니다. 그 외의 메서드와 오류 로그는 변경하지 않습니다.
+• 설정 토글: 모드 옵션의 on Patch 체크박스로 패치를 켜거나 끌 수 있으며, Debug는 진단 로그 설정입니다.
+
+[주의]
+• 이 패치는 오류 메시지만 숨깁니다. 실제 운반 작업이 시작되지 않는 문제, 예약 실패, 대상 물건 상태 등 근본 원인은 해결하지 않습니다.
+• 해당 오류 메시지가 진단에 필요할 수 있으므로 문제를 조사할 때는 on Patch를 끄고 로그를 확인하세요.
+• Harmony가 필요합니다.
+
+English
+A narrow Harmony patch that suppresses a specific error-log call inside RimWorld's Toils_Haul.ErrorCheckForCarry method.
+
+A Transpiler replaces the matching Log.Error(string) call with a stack-pop instruction. It does not remove the carry checks, repair haul reservations, or fix the underlying reason a carry job may fail. Other game and mod error messages are not globally suppressed.
+
+Use the **on Patch** setting to enable or disable the patch. **Debug** controls diagnostic logging. Turn the patch off when you need the original error message for troubleshooting. Harmony is required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/TryStartCarryNoErr#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.9</modVersion>
 </ModMetaData>

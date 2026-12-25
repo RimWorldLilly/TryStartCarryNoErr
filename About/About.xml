@@ -28,6 +28,16 @@ A Transpiler replaces the matching Log.Error(string) call with a stack-pop instr
 
 Use the **on Patch** setting to enable or disable the patch. **Debug** controls diagnostic logging. Turn the patch off when you need the original error message for troubleshooting. Harmony is required.
 
+[저작권 및 라이선스]
+저작권자: Copyright (C) 2026 Lilly
+라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
+라이선스 전문: https://github.com/RimWorldLilly/TryStartCarryNoErr/blob/master/LICENSE
+
+[Copyright &amp; License]
+Copyright holder: Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/TryStartCarryNoErr/blob/master/LICENSE
+
 More details &amp; source code: https://github.com/RimWorldLilly/TryStartCarryNoErr#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.9</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.10</modVersion>
 </ModMetaData>

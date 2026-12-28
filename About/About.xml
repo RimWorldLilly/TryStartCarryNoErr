@@ -9,35 +9,39 @@
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li></loadAfter>
-  <description>운반 작업 시작 과정에서 Toils_Haul.ErrorCheckForCarry가 출력하는 특정 Log.Error 메시지를 제거하는 Harmony 패치입니다. 운반 작업의 유효성 검사나 운반 실패 원인을 수정하는 모드는 아닙니다.
+  <description>[한국어]
+운반 작업 시작 과정에서 특정 반복 오류 메시지가 Player.log에 출력되지 않도록 하는 RimWorld 1.6용 보조 패치입니다. 실제 운반 작업의 유효성 검사, 예약 또는 운반 실패 원인을 수정하지 않습니다.
 
-[주요 기능]
-• 대상 메서드: RimWorld의 Toils_Haul.ErrorCheckForCarry 메서드에 Transpiler를 적용합니다.
-• 로그 호출 제거: 해당 메서드의 Log.Error(string) 호출을 찾아 문자열을 스택에서 제거하는 명령으로 교체합니다. 그 외의 메서드와 오류 로그는 변경하지 않습니다.
-• 설정 토글: 모드 옵션의 on Patch 체크박스로 패치를 켜거나 끌 수 있으며, Debug는 진단 로그 설정입니다.
+[사용 방법]
+1. Harmony와 함께 모드를 활성화합니다.
+2. 옵션 > 모드 설정에서 이 모드의 **on Patch** 설정을 켜거나 끕니다. 켜면 지정된 운반 오류 메시지만 억제되고, 끄면 원래 로그가 다시 출력됩니다.
+3. **Debug**는 패치 진단 메시지를 제어합니다. 운반 문제를 조사할 때는 원인을 확인할 수 있도록 on Patch를 끄고 재현하세요.
 
-[주의]
-• 이 패치는 오류 메시지만 숨깁니다. 실제 운반 작업이 시작되지 않는 문제, 예약 실패, 대상 물건 상태 등 근본 원인은 해결하지 않습니다.
-• 해당 오류 메시지가 진단에 필요할 수 있으므로 문제를 조사할 때는 on Patch를 끄고 로그를 확인하세요.
-• Harmony가 필요합니다.
+[적용 범위 및 의존성]
+특정 운반 오류 메시지만 대상으로 하며 다른 게임·모드 오류를 전역 차단하지 않습니다. Harmony가 필요합니다.
 
-English
-A narrow Harmony patch that suppresses a specific error-log call inside RimWorld's Toils_Haul.ErrorCheckForCarry method.
+[English]
+A RimWorld 1.6 helper patch that suppresses one specific error message from the hauling-work startup path. It does not change hauling validation, reservations, or the underlying reason a carry job may fail.
 
-A Transpiler replaces the matching Log.Error(string) call with a stack-pop instruction. It does not remove the carry checks, repair haul reservations, or fix the underlying reason a carry job may fail. Other game and mod error messages are not globally suppressed.
+[How to use]
+1. Enable the mod together with Harmony.
+2. Open the mod's settings under **Options > Mod Settings** and toggle **on Patch**. When enabled, only the targeted hauling message is suppressed; disabling it restores the original message.
+3. **Debug** controls patch diagnostics. Turn off on Patch when reproducing a hauling issue so the original error remains available for investigation.
 
-Use the **on Patch** setting to enable or disable the patch. **Debug** controls diagnostic logging. Turn the patch off when you need the original error message for troubleshooting. Harmony is required.
+[Scope and requirements]
+Only the selected hauling message is suppressed. Other game and mod errors are not globally hidden. Harmony is required.
+
+[More details]
+https://github.com/RimWorldLilly/TryStartCarryNoErr#readme
 
 [저작권 및 라이선스]
 저작권자: Copyright (C) 2026 Lilly
 라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
 라이선스 전문: https://github.com/RimWorldLilly/TryStartCarryNoErr/blob/master/LICENSE
 
-[Copyright &amp; License]
+[Copyright and License]
 Copyright holder: Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
-Full license text: https://github.com/RimWorldLilly/TryStartCarryNoErr/blob/master/LICENSE
-
-More details &amp; source code: https://github.com/RimWorldLilly/TryStartCarryNoErr#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.10</modVersion>
+Full license text: https://github.com/RimWorldLilly/TryStartCarryNoErr/blob/master/LICENSE</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.11</modVersion>
 </ModMetaData>
